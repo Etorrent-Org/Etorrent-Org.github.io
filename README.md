@@ -1,41 +1,32 @@
-# ATELIER 7S — site public
+# 7-sens.fr — applications indépendantes
 
 Source du site public **7-sens.fr**.
 
 ## Positionnement
 
-ATELIER 7S transforme des usages réellement vécus en outils numériques simples, visuels et autonomes.
+Des applications pour la musique et la création visuelle, avec une identité graphite et japonaise Zen Glass.
 
-### Produits actuellement exposés
+- **Visual AI Studio** : [dépôt public](https://github.com/Etorrent-Org/visual-ai-studio), MIT.
+- **Infographic Lab** : [dépôt public](https://github.com/Etorrent-Org/infographic-lab), MIT.
+- **Music Desk** : version autonome en conception.
+- **Vinyl Desk** : version autonome en conception.
 
-- **IA Art Studio**
-  - page produit : `/ia-art-studio/`
-  - version Free : `https://ia-art.7-sens.fr/`
-  - version Pro : en préparation, auto-hébergée avec Docker
-- **Music Desk**
-  - présenté comme prochain produit
-  - publication complète après validation du template Notion et de l’Automation Pack n8n
-
-Job Search OS reste hors de la vitrine publique tant que sa productisation n’est pas prioritaire.
-
-## Publication
-
-La cible commerciale est `https://7-sens.fr/` sur OVH.
-
-Le workflow `.github/workflows/deploy-ovh.yml` publie automatiquement la vitrine après fusion sur `main` lorsque les secrets suivants sont configurés :
-
-- `OVH_FTP_SERVER`
-- `OVH_FTP_USERNAME`
-- `OVH_FTP_PASSWORD`
-- `OVH_FTP_TARGET`
+La page historique [IA Art Studio](https://7-sens.fr/ia-art-studio/) reste accessible, ainsi que sa redirection Free (https://ia-art.7-sens.fr/). Les autres pages existantes ne sont pas modifiées par la refonte de l'accueil.
 
 ## Structure active
 
-- `index.html` : accueil ATELIER 7S ;
-- `atelier-2026-v3.css` : identité de la vitrine ;
-- `ia-art-studio/index.html` : page produit ;
-- `ia-art-studio/free/index.html` : redirection historique vers `ia-art.7-sens.fr` ;
-- `assets/atelier7s/` : visuels de la vitrine ;
-- `sitemap.xml` : URLs publiques de `7-sens.fr`.
+- `index.html` : accueil 7-sens.fr ;
+- `assets/zen-glass/site.css` : styles spécifiques de la vitrine ;
+- `assets/zen-glass/apps.webp` : illustrations originales des quatre univers ;
+- `assets/zen-glass/hero.webp` : illustration originale de l'accueil ;
+- `ia-art-studio/` : page historique et redirection Free ;
+- `cv/` : CV existant ;
+- `sitemap.xml` : URLs publiques.
 
-Les anciennes pages de démonstration restent dans le dépôt pour historique mais ne sont plus promues depuis l’accueil.
+Les illustrations représentent les univers des applications, pas des captures d'écran. Aucun code du dépôt privé du design system n'est nécessaire au fonctionnement de la vitrine.
+
+## Publication
+
+Le workflow existant `.github/workflows/deploy-ovh.yml` publie sur OVH dans `www/` après fusion sur `main` ; une modification de `index.html` ou `assets/**` le déclenche. Les identifiants OVH restent dans les secrets GitHub Actions.
+
+Utiliser une branche dédiée et une pull request ; vérifier les liens, images et le rendu sur ordinateur et mobile avant fusion. En cas de retour arrière, faire un revert du changement via une nouvelle pull request, sans réécrire l'historique.
